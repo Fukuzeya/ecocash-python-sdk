@@ -1,0 +1,45 @@
+ecocash-python-sdk/
+│
+├── ecocash/                     # Main package directory
+│   ├── __init__.py             # Package initialization
+│   ├── __version__.py          # Version information
+│   ├── client.py               # Main SDK client class
+│   ├── config.py               # Configuration management
+│   ├── exceptions.py           # Custom exceptions
+│   ├── models.py               # Request/Response models
+│   ├── enums.py               # Enumerations (currencies, statuses)
+│   ├── validators.py           # Input validators
+│   └── utils.py               # Utility functions
+│
+├── tests/                       # Test directory
+│   ├── __init__.py
+│   ├── test_client.py
+│   ├── test_models.py
+│   ├── test_validators.py
+│   └── fixtures/               # Test data
+│       └── responses.json
+│
+├── examples/                    # Usage examples
+│   ├── basic_payment.py
+│   ├── refund_example.py
+│   └── transaction_lookup.py
+│
+├── docs/                        # Documentation
+│   ├── README.md
+│   ├── API.md
+│   └── CONTRIBUTING.md
+│
+├── .github/                     # GitHub specific files
+│   └── workflows/
+│       └── tests.yml           # CI/CD pipeline
+│
+├── setup.py                     # Package setup file
+├── setup.cfg                    # Setup configuration
+├── requirements.txt             # Dependencies
+├── requirements-dev.txt         # Development dependencies
+├── README.md                    # Main documentation
+├── LICENSE                      # License file
+├── CHANGELOG.md                # Version history
+├── .gitignore                  # Git ignore file
+├── pyproject.toml              # Modern Python packaging
+└── tox.ini                     # Testing configuration

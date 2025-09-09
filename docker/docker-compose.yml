@@ -1,0 +1,36 @@
+# Docker Compose for development environment
+version: '3.8'
+
+services:
+  sdk:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - ECOCASH_API_KEY=${ECOCASH_API_KEY}
+      - ECOCASH_ENVIRONMENT=sandbox
+    command: python -m pytest --cov=ecocash
+  
+  docs:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+      - ./docs/_build:/app/docs/_build
+    command: sphinx-build -b html docs docs/_build
+    ports:
+      - "8000:8000"
+  
+  example:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - ECOCASH_API_KEY=${ECOCASH_API_KEY}
+      - ECOCASH_ENVIRONMENT=sandbox
+    command: python examples/basic_payment.py
